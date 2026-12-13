@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gesprächsskript für die Gehaltsverhandlung – kostenlos | Gehaltshirn</title>
+<meta name="description" content="Kostenloser Generator: In 2 Minuten zu deinem persönlichen Skript für das Gehaltsgespräch – mit Einstieg, Argumenten, Zielzahl und Antworten auf typische Einwände des Chefs.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Gehalts<span>hirn</span></a>
+<nav><a href="skript.html">Gesprächsskript</a><a href="/#helfer">KI-Helfer</a><a href="/#preise">Preise</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<span class="badge">Kostenlos · ohne Anmeldung</span>
+<h1>Dein Skript für das Gehaltsgespräch</h1>
+<p class="lead">Ein paar Angaben – und du bekommst einen fertigen Gesprächsleitfaden: Einstieg, deine Argumente, deine Zielzahl und passende Antworten auf die typischen Ausreden.</p>
+<p style="font-size:15px">Deinen Marktwert kannst du vorher mit dem <a href="https://geldhirn.de/finanzen/gehaltserhoehung-rechner.html">Gehaltserhöhung-Rechner</a> ermitteln.</p>
+</div>
+
+<form id="f" class="card noprint" onsubmit="return false">
+<div class="row">
+<div><label for="anrede">Wie sprichst du deine Führungskraft an?</label>
+<select id="anrede"><option value="sie">Sie</option><option value="du">Du</option></select></div>
+<div><label for="chef">Name der Führungskraft (optional)</label><input id="chef" placeholder="z. B. Frau Müller"></div>
+</div>
+<div class="row">
+<div><label for="brutto">Aktuelles Bruttogehalt pro Monat (€)</label><input id="brutto" type="number" inputmode="numeric" value="3500"></div>
+<div><label for="ziel">Gewünschte Erhöhung (%)</label><input id="ziel" type="number" inputmode="decimal" value="10"></div>
+</div>
+<div class="row">
+<div><label for="jahre">Jahre im Betrieb</label><input id="jahre" type="number" inputmode="numeric" value="5"></div>
+<div><label for="letzte">Letzte Erhöhung vor … Jahren</label><input id="letzte" type="number" inputmode="numeric" value="2"></div>
+</div>
+<label for="markt">Marktwert laut Recherche (Jahresbrutto €, optional)</label>
+<input id="markt" type="number" inputmode="numeric" placeholder="z. B. 48000">
+
+<label>Was trifft auf dich zu?</label>
+<div class="checks">
+<label><input type="checkbox" value="Ich habe zusätzliche Aufgaben übernommen, die ursprünglich nicht zu meiner Stelle gehörten."> Zusätzliche Aufgaben übernommen</label>
+<label><input type="checkbox" value="Ich arbeite neue Kolleginnen und Kollegen ein und gebe mein Wissen weiter."> Ich arbeite neue Kollegen ein</label>
+<label><input type="checkbox" value="Ich vertrete regelmäßig meine Führungskraft oder Kollegen."> Ich vertrete regelmäßig</label>
+<label><input type="checkbox" value="Ich habe eine Weiterbildung oder Zusatzqualifikation abgeschlossen."> Weiterbildung abgeschlossen</label>
+<label><input type="checkbox" value="Ich trage Verantwortung für Kunden, Budget oder wichtige Abläufe."> Verantwortung für Kunden/Budget/Abläufe</label>
+<label><input type="checkbox" value="Ich habe Kosten gesenkt, Umsatz gebracht oder Abläufe verbessert."> Kosten gesenkt / Umsatz gebracht / verbessert</label>
+<label><input type="checkbox" value="Mein Wissen ist im Betrieb schwer zu ersetzen."> Mein Wissen ist schwer zu ersetzen</label>
+</div>
+<label for="erfolg">Dein größter Erfolg im letzten Jahr (ein Satz, optional)</label>
+<input id="erfolg" placeholder="z. B. Ich habe die Umstellung auf das neue Kassensystem organisiert.">
+<div class="btns"><button class="btn" id="go">Skript erstellen</button></div>
+</form>
+
+<div id="res" class="card script" style="margin-top:18px;display:none"></div>
+<div class="btns noprint" id="after" style="display:none">
+<button class="btn alt" onclick="window.print()">Drucken / als PDF speichern</button>
+<a class="btn" href="/#preise">Mit KI üben – bald verfügbar</a>
+</div>
+
+<section>
+<p class="note">Dieses Skript ist eine allgemeine Formulierungshilfe und keine Rechts- oder Karriereberatung im Einzelfall. Passe es an deine Situation an.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://geldhirn.de">Geldhirn</a><a href="https://vermieterentlastung.de">Vermieterentlastung</a>
+<p>© 2026 Gehaltshirn · Keine Rechts- oder Steuerberatung.</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString('de-DE',{maximumFractionDigits:0})+' €';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('go').addEventListener('click',()=>{
+  const du=$('anrede').value==='du';
+  const S=(sie,d)=>du?d:sie;
+  const chef=$('chef').value.trim();
+  const hallo=chef?(du?'Hallo '+esc(chef):'Guten Tag '+esc(chef)):(du?'Hallo':'Guten Tag');
+  const b=Math.max(0,+$('brutto').value||0), p=Math.max(0,+$('ziel').value||0);
+  const plus=Math.round(b*p/100/10)*10, neu=b+plus, anker=Math.round(b*(p+3)/100/10)*10;
+  const jahre=+$('jahre').value||0, letzte=+$('letzte').value||0, markt=+$('markt').value||0;
+  const args=[...document.querySelectorAll('.checks input:checked')].map(c=>c.value);
+  const erfolg=$('erfolg').value.trim();
+  if(erfolg) args.unshift('Konkretes Beispiel: '+esc(erfolg));
+  if(markt&&markt>b*12) args.push('Vergleichbare Stellen werden laut meiner Recherche mit rund '+eur(markt)+' im Jahr bezahlt – ich liege aktuell bei '+eur(b*12)+'.');
+  if(letzte>=2) args.push('Meine letzte Gehaltsanpassung liegt '+letzte+' Jahre zurück; die Lebenshaltungskosten sind seitdem deutlich gestiegen.');
+  if(!args.length) args.push('Ich erledige meine Aufgaben zuverlässig und selbstständig und möchte mich weiterentwickeln.');
+  const ersatz=Math.round(b*12*0.9/1000)*1000;
+  let h='';
+  h+='<h2>Dein Gesprächsskript</h2>';
+  h+='<p><strong>Zielzahl:</strong> '+eur(neu)+' brutto im Monat (+'+eur(plus)+', '+p+' %). <strong>Einstiegsforderung:</strong> etwas höher ansetzen, z. B. +'+eur(anker)+', damit Spielraum bleibt. <strong>Untergrenze:</strong> vorher festlegen, was du mindestens mitnehmen willst.</p>';
+  h+='<h3>1. Termin vereinbaren</h3><blockquote>'+hallo+', '+S('hätten Sie','hättest du')+' in den nächsten Tagen 20 Minuten Zeit für ein Gespräch über meine Entwicklung und mein Gehalt?</blockquote>';
+  h+='<h3>2. Einstieg</h3><blockquote>Danke, dass '+S('Sie sich Zeit nehmen','du dir Zeit nimmst')+'. Ich bin jetzt '+(jahre?jahre+' Jahre':'schon eine Weile')+' im Team und arbeite gern hier. Heute möchte ich mit '+S('Ihnen','dir')+' über mein Gehalt sprechen.</blockquote>';
+  h+='<h3>3. Deine Argumente</h3><ul>'+args.map(a=>'<li>'+a+'</li>').join('')+'</ul>';
+  h+='<h3>4. Die Forderung – klar und ruhig</h3><blockquote>Deshalb wünsche ich mir eine Anpassung meines Gehalts auf '+eur(b+anker)+' brutto im Monat.</blockquote><p>Danach: <strong>schweigen</strong> und die Antwort abwarten. Nicht sofort selbst runterhandeln.</p>';
+  h+='<h3>5. Antworten auf typische Einwände</h3>';
+  h+='<p><strong>„Dafür ist gerade kein Budget da.“</strong></p><blockquote>Das verstehe ich. Wann wird das Budget neu geplant? Können wir die Erhöhung schon jetzt fest für diesen Termin vereinbaren – schriftlich?</blockquote>';
+  h+='<p><strong>„Das ist zu viel.“</strong></p><blockquote>Welcher Betrag wäre für '+S('Sie','dich')+' denkbar? Und was müsste ich tun, damit wir im nächsten Schritt bei '+eur(neu)+' landen?</blockquote>';
+  h+='<p><strong>„Alle bekommen dasselbe / Tarif.“</strong></p><blockquote>Gibt es die Möglichkeit einer höheren Eingruppierung oder einer Zulage für meine zusätzlichen Aufgaben?</blockquote>';
+  h+='<p><strong>„Lass uns später darüber reden.“</strong></p><blockquote>Gern – können wir gleich einen festen Termin in den nächsten drei Monaten ausmachen?</blockquote>';
+  h+='<h3>6. Wenn mehr Geld wirklich nicht geht</h3><ul><li>Sonderzahlung oder Prämie</li><li>Steuerfreie Extras: Jobticket, Essenszuschuss, Sachbezug (z. B. Gutscheinkarte), Kita-Zuschuss</li><li>Dienstrad, Homeoffice-Tage, Weiterbildung auf Firmenkosten</li><li>Mehr Urlaub oder weniger Stunden bei gleichem Gehalt</li></ul>';
+  h+='<h3>7. Abschluss</h3><blockquote>Danke für das Gespräch. Ich fasse kurz zusammen: … – '+S('schicken Sie','schickst du')+' mir das noch per E-Mail, oder soll ich das machen?</blockquote>';
+  h+='<p class="note" style="margin-top:16px"><strong>Gut zu wissen für dich:</strong> Eine Neubesetzung kostet Arbeitgeber oft 90–200 % eines Jahresgehalts – bei dir grob ab '+eur(ersatz)+'. Deine Erhöhung kostet den Betrieb rund '+eur(Math.round(plus*12*1.21))+' im Jahr. Das musst du nicht laut sagen – aber es gibt dir Ruhe im Gespräch.</p>';
+  $('res').innerHTML=h;$('res').style.display='block';$('after').style.display='flex';
+  $('res').scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
