@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PKV oder GKV? Rechner 2027 – lohnt sich die private Krankenversicherung? | Gehaltshirn</title>
+<meta name="description" content="Darf ich in die PKV und lohnt sie sich? Rechner mit Versicherungspflichtgrenze 2027, GKV-Beitrag, Arbeitgeberzuschuss, Kindern, Partner und Beitragsentwicklung bis zur Rente.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Gehalts<span>hirn</span></a>
+<nav><a href="/#werkzeuge">Werkzeuge</a><a href="skript.html">Gehalt</a><a href="pkv.html">PKV</a><a href="/#preise">Preise</a></nav>
+</div></header>
+
+<main class="wrap"><div class="hero"><span class="badge">Kostenlos · Werte 2027</span>
+<h1>PKV oder gesetzlich? Der ehrliche Vergleich</h1>
+<p class="lead">Die private Krankenversicherung wirkt mit Anfang 30 oft billig. Entscheidend ist aber, was sie über 30 oder 40 Jahre kostet – mit Familie und im Alter. Dieser Rechner zeigt dir beides.</p></div>
+<form class="card noprint" onsubmit="return false">
+<div class="row">
+<div><label for="st">Ich bin …</label><select id="st"><option value="an">Angestellt</option><option value="se">Selbstständig</option><option value="be">Beamt(in)</option></select></div>
+<div><label for="br">Bruttoeinkommen pro Jahr (€) <small>bei Selbstständigen: Gewinn</small></label><input id="br" type="number" value="90000"></div>
+</div>
+<div class="row">
+<div><label for="al">Alter</label><input id="al" type="number" value="32"></div>
+<div><label for="re">Rentenbeginn mit</label><input id="re" type="number" value="67"></div>
+</div>
+<div class="row">
+<div><label for="ki">Kinder (jetzt oder geplant)</label><input id="ki" type="number" value="0"></div>
+<div><label for="pa">Partner(in) ohne eigenes Einkommen?</label><select id="pa"><option value="0">Nein</option><option value="1">Ja</option></select></div>
+</div>
+<div class="row">
+<div><label for="pk">PKV-Angebot für dich pro Monat (€)</label><input id="pk" type="number" value="520"><small style="color:var(--muted)">Aus deinem Angebot übernehmen – inkl. Pflegepflichtversicherung</small></div>
+<div><label for="pkk">PKV pro Kind / Partner pro Monat (€)</label><div class="row"><input id="pkk" type="number" value="170"><input id="pkp" type="number" value="450"></div></div>
+</div>
+<details><summary>Annahmen anpassen</summary>
+<div class="row">
+<div><label for="zb">GKV-Zusatzbeitrag (%)</label><input id="zb" type="number" step="0.1" value="3.1"></div>
+<div><label for="pv">Pflegeversicherung (%)</label><input id="pv" type="number" step="0.1" value="3.6"><small style="color:var(--muted)">Kinderlos ab 23: höher – Satz deiner Kasse eintragen</small></div>
+</div>
+<div class="row">
+<div><label for="gs">Steigerung GKV-Beitrag pro Jahr (%)</label><input id="gs" type="number" step="0.1" value="3"></div>
+<div><label for="ps">Steigerung PKV-Beitrag pro Jahr (%)</label><input id="ps" type="number" step="0.1" value="4"></div>
+</div>
+<div class="row">
+<div><label for="rt">Erwartete gesetzliche Rente pro Monat (€)</label><input id="rt" type="number" value="2200"></div>
+<div><label for="pa2">PKV-Beitrag im Alter in % des letzten Beitrags</label><input id="pa2" type="number" value="80"><small style="color:var(--muted)">durch Altersrückstellungen &amp; Wegfall Krankentagegeld</small></div>
+</div>
+</details>
+</form>
+<div id="out" class="card" style="margin-top:18px"></div>
+<section>
+<h2>Wer darf in die PKV?</h2>
+<ul>
+<li><strong>Angestellte:</strong> erst wenn das Einkommen über der Versicherungspflichtgrenze liegt. Sie steigt 2027 auf <strong>84.150 € im Jahr</strong> (7.012,50 € im Monat).</li>
+<li><strong>Selbstständige und Beamte:</strong> können sich unabhängig vom Einkommen privat versichern.</li>
+</ul>
+<h2>Was du vor dem Wechsel wissen musst</h2>
+<ul>
+<li><strong>Der Weg zurück ist schwer.</strong> Ab 55 ist eine Rückkehr in die gesetzliche Kasse praktisch ausgeschlossen.</li>
+<li><strong>Familie kostet extra.</strong> In der GKV sind Kinder und ein Partner ohne Einkommen meist kostenlos mitversichert, in der PKV zahlt jede Person einen eigenen Beitrag.</li>
+<li><strong>Im Alter</strong> richtet sich der GKV-Beitrag nach der Rente, der PKV-Beitrag nach dem Tarif – unabhängig davon, wie hoch die Rente ist.</li>
+<li><strong>Gesundheitsfragen ehrlich beantworten.</strong> Falsche Angaben können den Versicherungsschutz kosten.</li>
+<li><strong>Vorteile der PKV:</strong> oft bessere Leistungen, schnellere Termine, Beitragsrückerstattung, bei jungen Gutverdienern ohne Familie häufig günstiger.</li>
+</ul>
+<p class="note">Dieser Rechner ersetzt keine Versicherungsberatung. Werte 2027 laut Sozialversicherungs-Rechengrößenverordnung; Zusatzbeitrag und Pflegesatz deiner Kasse können abweichen. Lass dir PKV-Angebote immer schriftlich geben und vergleiche mehrere Tarife – unabhängige Hilfe bieten Verbraucherzentralen und Versicherungsberater auf Honorarbasis.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://geldhirn.de">Geldhirn</a><a href="https://vermieterentlastung.de">Vermieterentlastung</a>
+<p>© 2026 Gehaltshirn · Keine Rechts- oder Steuerberatung.</p>
+</div></footer>
+<script>
+const v=id=>+document.getElementById(id).value||0, s=id=>document.getElementById(id).value;
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const VPG=84150, BBG=6375, MIN=1376.67;
+function calc(){
+ const st=s('st'), br=v('br'), al=v('al'), re=Math.max(v('re'),al+1), jahre=re-al;
+ const ki=v('ki'), pa=s('pa')==='1';
+ const kvs=(14.6+v('zb'))/100, pvs=v('pv')/100;
+ let mon=Math.min(br/12,BBG); if(st==='se') mon=Math.max(mon,MIN);
+ // GKV
+ let gkvGes=mon*(kvs+pvs);
+ let gkvEig= st==='an'? gkvGes/2 : (st==='be'? gkvGes : gkvGes);
+ // PKV
+ const pkvGes=v('pk')+ki*v('pkk')+(pa?v('pkp'):0);
+ let zusch=0;
+ if(st==='an'){ const maxZ=BBG*(kvs+pvs)/2; zusch=Math.min(maxZ,pkvGes/2); }
+ let pkvEig=pkvGes-zusch;
+ if(st==='be'){ pkvEig=pkvGes*0.5; } // Beihilfe vereinfacht 50 %
+ const darf = st!=='an' || br>VPG;
+ // Summe bis Rente
+ let sg=0,sp=0,g=gkvEig,p=pkvEig;
+ for(let j=0;j<jahre;j++){sg+=g*12;sp+=p*12;g*=1+v('gs')/100;p*=1+v('ps')/100;}
+ const pAlt=(pkvGes/(1+0)) * Math.pow(1+v('ps')/100,jahre)*v('pa2')/100 * (ki?1:1);
+ const pAltEig= (v('pk')+(pa?v('pkp'):0))*Math.pow(1+v('ps')/100,jahre)*v('pa2')/100;
+ const gAlt=v('rt')*Math.pow(1+0.02,jahre)*(kvs/2+pvs); // Rentner zahlen halben KV-Satz, vollen PV
+ let h='';
+ h+= darf? '<p class="ki">✅ <strong>Du darfst dich privat versichern.</strong></p>' : '<p class="note">⛔ <strong>Als Angestellte(r) darfst du 2027 erst ab '+eur(VPG)+' Jahresbrutto in die PKV.</strong> Dir fehlen '+eur(VPG-br)+'.</p>';
+ h+='<div class="grid" style="margin-top:12px">';
+ h+='<div class="card"><p>Gesetzlich – dein Anteil heute</p><div class="price">'+eur(gkvEig)+'<small>/Monat</small></div><p>'+(ki||pa?'Familie meist beitragsfrei mitversichert':'')+'</p></div>';
+ h+='<div class="card"><p>Privat – dein Anteil heute</p><div class="price">'+eur(pkvEig)+'<small>/Monat</small></div><p>'+(zusch?'nach Arbeitgeberzuschuss von '+eur(zusch):(st==='be'?'vereinfacht mit 50 % Beihilfe':''))+(ki||pa?' · inkl. Familie':'')+'</p></div>';
+ h+='</div>';
+ h+='<h3>Summe bis zur Rente ('+jahre+' Jahre)</h3><p>Gesetzlich: <strong>'+eur(sg)+'</strong> · Privat: <strong>'+eur(sp)+'</strong> → '+(sp<sg?'PKV rund '+eur(sg-sp)+' günstiger':'GKV rund '+eur(sp-sg)+' günstiger')+'</p>';
+ h+='<h3>Im Ruhestand (Schätzung, ab '+re+')</h3><p>Gesetzlich ca. <strong>'+eur(gAlt)+'/Monat</strong> (abhängig von deiner Rente) · Privat ca. <strong>'+eur(pAltEig)+'/Monat</strong> für dich'+(pa?' und Partner':'')+' (unabhängig von der Rente; ggf. Zuschuss der Rentenversicherung abziehbar).</p>';
+ h+='<p style="color:var(--muted);font-size:15px">Alle Zahlen sind grobe Schätzungen mit deinen Annahmen. Beitragssteigerungen sind nicht vorhersagbar.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

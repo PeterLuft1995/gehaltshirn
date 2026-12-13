@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minijob: Befreiung von der Rentenversicherung – lohnt sie sich? Rechner 2027 | Gehaltshirn</title>
+<meta name="description" content="Minijob mit oder ohne Rentenversicherung? Rechner 2027: Eigenanteil, Vorteile der Versicherungspflicht und wie du eine Befreiung seit Juli 2026 einmalig rückgängig machst.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Gehalts<span>hirn</span></a>
+<nav><a href="/#werkzeuge">Werkzeuge</a><a href="skript.html">Gehalt</a><a href="pkv.html">PKV</a><a href="/#preise">Preise</a></nav>
+</div></header>
+
+<main class="wrap"><div class="hero"><span class="badge">Kostenlos · Werte 2027</span>
+<h1>Minijob: Von der Rentenversicherung befreien lassen – oder nicht?</h1>
+<p class="lead">Die Befreiung bringt ein paar Euro mehr im Monat. Dafür verzichtest du auf Rentenzeiten, Reha und den Schutz bei Erwerbsminderung. Rechne nach, was es dich wirklich kostet.</p></div>
+<form class="card noprint" onsubmit="return false">
+<div class="row">
+<div><label for="vd">Verdienst im Minijob pro Monat (€)</label><input id="vd" type="number" value="633"><small style="color:var(--muted)">Minijob-Grenze 2027: 633 €</small></div>
+<div><label for="art">Art des Minijobs</label><select id="art"><option value="g">Gewerblich (z. B. Laden, Büro)</option><option value="p">Privathaushalt</option></select></div>
+</div>
+<div class="row">
+<div><label for="jj">Wie viele Jahre im Minijob?</label><input id="jj" type="number" value="5"></div>
+<div><label for="rj">Rente wird bezogen ca. … Jahre</label><input id="rj" type="number" value="20"></div>
+</div>
+</form>
+<div id="out" class="card" style="margin-top:18px"></div>
+<section>
+<h2>Was du mit der Rentenversicherungspflicht bekommst</h2>
+<ul>
+<li>Die Zeiten zählen voll für Wartezeiten, z. B. für Altersrenten und die Erwerbsminderungsrente.</li>
+<li>Anspruch auf Reha-Leistungen und Übergangsgeld.</li>
+<li>Die Beitragszeiten zählen für einen möglichen Grundrentenzuschlag.</li>
+<li>Du kannst die volle Riester-Förderung bekommen.</li>
+</ul>
+<h2>Neu seit Juli 2026: Befreiung einmal rückgängig machen</h2>
+<p>Wer sich befreit hat, kann das seit 1. Juli 2026 <strong>einmalig</strong> zurücknehmen. Dafür reicht eine schriftliche Erklärung beim Arbeitgeber. Sie gilt ab dem Folgemonat und nur für die Zukunft. Eine erneute Befreiung ist in diesem Minijob danach nicht mehr möglich.</p>
+<h2>Andere Befreiungen von der Rentenversicherung</h2>
+<ul>
+<li><strong>Kammerberufe</strong> (z. B. Ärzte, Anwälte, Architekten) zahlen ins Versorgungswerk statt in die gesetzliche Rente – Befreiung beantragen.</li>
+<li><strong>Selbstständige mit nur einem Auftraggeber</strong> sind oft rentenversicherungspflichtig; Existenzgründer können sich für bis zu 3 Jahre befreien lassen.</li>
+<li><strong>Handwerker</strong> in der Handwerksrolle können sich nach 18 Jahren Pflichtbeiträgen befreien lassen.</li>
+</ul>
+<p class="note">Allgemeine Informationen, keine Rentenberatung. Kostenlos und verbindlich berät die Deutsche Rentenversicherung: Servicetelefon <strong>0800 1000 4800</strong>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://geldhirn.de">Geldhirn</a><a href="https://vermieterentlastung.de">Vermieterentlastung</a>
+<p>© 2026 Gehaltshirn · Keine Rechts- oder Steuerberatung.</p>
+</div></footer>
+<script>
+const v=id=>+document.getElementById(id).value||0;
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function calc(){
+ const vd=Math.min(v('vd'),633), pr=document.getElementById('art').value==='g'?0.036:0.136;
+ const mon=vd*pr, jahr=mon*12, ges=jahr*v('jj');
+ const rentePlus=5/603*vd*v('jj'); // DRV: 603 € Minijob 1 Jahr ≈ 5 € Rente/Monat
+ const zurueck=rentePlus*12*v('rj');
+ let h='<div class="grid">';
+ h+='<div class="card"><p>Dein Eigenanteil</p><div class="price">'+eur(mon)+'<small>/Monat</small></div><p>'+eur(jahr)+' im Jahr · '+(pr*100).toLocaleString('de-DE')+' %</p></div>';
+ h+='<div class="card"><p>Rente aus '+v('jj')+' Jahren Minijob (mit Versicherungspflicht)</p><div class="price">ca. '+eur(rentePlus)+'<small>/Monat</small></div><p>lebenslang, nach heutigem Wert</p></div>';
+ h+='</div>';
+ h+='<p style="margin-top:12px">Du zahlst insgesamt ca. <strong>'+eur(ges)+'</strong> selbst ein. Bei '+v('rj')+' Jahren Rentenbezug kommen grob <strong>'+eur(zurueck)+'</strong> Rente aus dem Minijob zurück – ein Teil davon entsteht auch ohne Eigenanteil durch den Arbeitgeberbeitrag. Der größere Vorteil der Versicherungspflicht sind oft die Zeiten für Erwerbsminderungsrente, Reha und Grundrente.</p>';
+ h+='<p style="color:var(--muted);font-size:15px">Grobe Schätzung auf Basis der DRV-Angabe: 603 € Minijob für ein Jahr ergeben etwa 5 € Monatsrente.</p>';
+ document.getElementById('out').innerHTML=h;
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
