@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stundensatz-Rechner für Selbstständige 2026 | Gehaltshirn</title>
+<meta name="description" content="Welchen Stundensatz brauchst du als Selbstständiger oder Freelancer? Rechner mit Krankenversicherung, Rente, Steuern, Urlaub und Auslastung – kostenlos.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Gehalts<span>hirn</span></a>
+<nav><a href="skript.html">Gesprächsskript</a><a href="stundensatz.html">Stundensatz</a><a href="kuendigung.html">Kündigung</a><a href="/#preise">Preise</a></nav>
+</div></header>
+
+<main class="wrap"><div class="hero"><span class="badge">Kostenlos · für Selbstständige &amp; Freelancer</span>
+<h1>Welcher Stundensatz reicht wirklich?</h1>
+<p class="lead">Viele Selbstständige rechnen mit ihrem alten Angestellten-Stundenlohn – und wundern sich, warum am Ende nichts übrig bleibt. Hier rechnest du rückwärts: von deinem Wunsch-Netto zum nötigen Stundensatz.</p></div>
+<form class="card noprint" onsubmit="return false">
+<div class="row">
+<div><label for="netto">Wunsch-Netto pro Monat (€)</label><input id="netto" type="number" value="2800"></div>
+<div><label for="kv">Kranken- &amp; Pflegeversicherung pro Monat (€)</label><input id="kv" type="number" value="450"></div>
+</div>
+<div class="row">
+<div><label for="rv">Altersvorsorge pro Monat (€)</label><input id="rv" type="number" value="400"></div>
+<div><label for="bk">Betriebskosten pro Monat (€)</label><input id="bk" type="number" value="350"><small style="color:var(--muted)">Auto, Telefon, Software, Versicherungen, Büro …</small></div>
+</div>
+<div class="row">
+<div><label for="st">Steuern ca. (% vom Gewinn)</label><input id="st" type="number" value="25"></div>
+<div><label for="wh">Arbeitsstunden pro Woche</label><input id="wh" type="number" value="40"></div>
+</div>
+<div class="row">
+<div><label for="ur">Urlaubstage pro Jahr</label><input id="ur" type="number" value="28"></div>
+<div><label for="kr">Krankheitstage pro Jahr</label><input id="kr" type="number" value="8"></div>
+</div>
+<div class="row">
+<div><label for="ft">Feiertage pro Jahr</label><input id="ft" type="number" value="10"></div>
+<div><label for="aq">Davon bezahlte Stunden (%)</label><input id="aq" type="number" value="70"><small style="color:var(--muted)">Rest: Akquise, Buchhaltung, Fahrten, Leerlauf</small></div>
+</div>
+</form>
+<div class="card" style="margin-top:18px">
+<h2 style="margin-bottom:4px">Dein Mindest-Stundensatz</h2>
+<div class="price" id="satz">–</div>
+<p id="erkl" style="color:var(--muted)"></p>
+<div class="grid" style="margin-top:12px" id="kpi"></div>
+</div>
+<section>
+<h2>So rechnet der Stundensatz-Rechner</h2>
+<p>Zuerst wird dein Jahresbedarf ermittelt: Wunsch-Netto, Krankenversicherung und Altersvorsorge musst du aus deinem Gewinn nach Steuern bezahlen – deshalb wird dieser Teil um die Steuer hochgerechnet. Betriebskosten kommen obendrauf, weil sie den Gewinn mindern.</p>
+<p>Dann zählen die Stunden, die du wirklich abrechnen kannst: 52 Wochen minus Urlaub, Feiertage und Krankheit – und davon nur der Anteil, den Kunden bezahlen. Ein Wert von 60–75 % ist für viele Selbstständige realistisch.</p>
+<p class="note">Die Rechnung ist eine Faustformel. Gewerbesteuer, Umsatzsteuer (bei Kleinunternehmern entfällt sie), Rücklagen für Auftragsflauten und Investitionen sind nicht im Detail enthalten – plane lieber 10–20 % Puffer ein. Keine Steuerberatung.</p>
+<h3>Stundensatz verhandeln</h3>
+<p>Nenne deinen Satz ruhig und ohne Entschuldigung. Biete statt Rabatten lieber Pakete an (z. B. „10 Stunden für …“). Und erhöhe deine Preise regelmäßig – am einfachsten bei Neukunden.</p>
+<p>Als Angestellter? Dann hilft dir unser <a href="skript.html">Gesprächsskript für die Gehaltsverhandlung</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://geldhirn.de">Geldhirn</a><a href="https://vermieterentlastung.de">Vermieterentlastung</a>
+<p>© 2026 Gehaltshirn · Keine Rechts- oder Steuerberatung.</p>
+</div></footer>
+<script>
+const v=id=>+document.getElementById(id).value||0;
+const eur=n=>n.toLocaleString('de-DE',{maximumFractionDigits:0})+' €';
+function calc(){
+ const st=Math.min(v('st'),80)/100;
+ const privat=(v('netto')+v('kv')+v('rv'))*12;
+ const gewinn=privat/(1-st);
+ const umsatz=gewinn+v('bk')*12;
+ const tage=Math.max(1,52*5-v('ur')-v('kr')-v('ft'));
+ const std=tage*(v('wh')/5)*(v('aq')/100);
+ const satz=umsatz/Math.max(1,std);
+ document.getElementById('satz').innerHTML=(Math.ceil(satz)).toLocaleString('de-DE')+' € <small>pro abrechenbarer Stunde</small>';
+ document.getElementById('erkl').textContent='Darunter verdienst du weniger als dein Wunsch-Netto. Mit 15 % Puffer: '+eur(Math.ceil(satz*1.15))+' pro Stunde.';
+ const k=[['Nötiger Jahresumsatz',eur(umsatz)],['Abrechenbare Stunden/Jahr',Math.round(std).toLocaleString('de-DE')+' h'],['Arbeitstage/Jahr',tage+' Tage'],['Umsatz pro Monat',eur(umsatz/12)]];
+ document.getElementById('kpi').innerHTML=k.map(x=>'<div class="card"><p>'+x[0]+'</p><h3>'+x[1]+'</h3></div>').join('');
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

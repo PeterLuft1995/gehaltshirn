@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kündigung schreiben – kostenlose Vorlage für jeden Vertrag | Gehaltshirn</title>
+<meta name="description" content="Kündigungsschreiben in 1 Minute: Handy, Internet, Strom, Fitnessstudio, Versicherung, Abo. Kostenloser Generator mit Bitte um Bestätigung – zum Drucken oder Kopieren.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Gehalts<span>hirn</span></a>
+<nav><a href="skript.html">Gesprächsskript</a><a href="stundensatz.html">Stundensatz</a><a href="kuendigung.html">Kündigung</a><a href="/#preise">Preise</a></nav>
+</div></header>
+
+<main class="wrap"><div class="hero"><span class="badge">Kostenlos · ohne Anmeldung</span>
+<h1>Kündigung schreiben – in einer Minute</h1>
+<p class="lead">Handyvertrag, Fitnessstudio, Streaming, Strom oder Versicherung: Angaben eintragen, fertiges Kündigungsschreiben kopieren oder drucken.</p></div>
+<form class="card noprint" onsubmit="return false">
+<h3>Deine Angaben</h3>
+<div class="row"><div><label for="n">Vor- und Nachname</label><input id="n"></div><div><label for="s">Straße und Hausnummer</label><input id="s"></div></div>
+<div class="row"><div><label for="o">PLZ und Ort</label><input id="o"></div><div><label for="m">E-Mail (optional)</label><input id="m" type="email"></div></div>
+<h3 style="margin-top:16px">Vertrag</h3>
+<div class="row"><div><label for="a">Anbieter (Firma)</label><input id="a" placeholder="z. B. Beispiel Mobilfunk GmbH"></div><div><label for="aa">Anschrift des Anbieters (optional)</label><input id="aa"></div></div>
+<div class="row"><div><label for="t">Art des Vertrags</label>
+<select id="t"><option>Mobilfunkvertrag</option><option>Internet- und Festnetzvertrag</option><option>Stromvertrag</option><option>Gasvertrag</option><option>Mitgliedschaft im Fitnessstudio</option><option>Abonnement</option><option>Streaming-Abonnement</option><option>Versicherungsvertrag</option><option>Zeitschriften-Abonnement</option><option>Vereinsmitgliedschaft</option></select></div>
+<div><label for="k">Kunden- oder Vertragsnummer</label><input id="k"></div></div>
+<div class="row"><div><label for="w">Kündigen zum …</label><select id="w"><option value="next">nächstmöglichen Zeitpunkt</option><option value="date">bestimmten Datum</option></select></div>
+<div><label for="d">Datum (falls gewählt)</label><input id="d" type="date"></div></div>
+<div class="checks"><label><input type="checkbox" id="sepa" checked> Lastschrift-Erlaubnis (SEPA-Mandat) zum Vertragsende widerrufen</label>
+<label><input type="checkbox" id="wer" checked> Werbeanrufe/Rückgewinnungsangebote ablehnen</label></div>
+<div class="btns"><button class="btn" id="go">Kündigung erstellen</button></div>
+</form>
+<div id="res" class="card" style="margin-top:18px;display:none;white-space:pre-wrap;font-family:Georgia,serif"></div>
+<div class="btns noprint" id="after" style="display:none"><button class="btn" id="cp">Text kopieren</button><button class="btn alt" onclick="window.print()">Drucken / als PDF</button></div>
+<section>
+<h2>Tipps zur Kündigung</h2>
+<ul>
+<li><strong>Kündigungsbutton:</strong> Wer Verträge online anbietet, muss online einen Kündigungsbutton haben. Den kannst du statt eines Briefes nutzen – Bestätigung speichern.</li>
+<li><strong>Nachweis:</strong> Per Brief? Dann am besten als Einwurf-Einschreiben oder per Fax mit Sendebericht. Per E-Mail? Eingangsbestätigung aufheben.</li>
+<li><strong>Fristen:</strong> Seit März 2022 abgeschlossene Laufzeitverträge (z. B. Handy, Fitnessstudio) sind nach der Mindestlaufzeit in der Regel monatlich kündbar.</li>
+<li><strong>Bestätigung:</strong> Kommt nach zwei Wochen keine Kündigungsbestätigung, freundlich nachhaken.</li>
+</ul>
+<p class="note">Allgemeine Formulierungshilfe, keine Rechtsberatung. Bei Streit um Fristen oder Sonderkündigungsrechte hilft die Verbraucherzentrale.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://geldhirn.de">Geldhirn</a><a href="https://vermieterentlastung.de">Vermieterentlastung</a>
+<p>© 2026 Gehaltshirn · Keine Rechts- oder Steuerberatung.</p>
+</div></footer>
+<script>
+const g=id=>document.getElementById(id).value.trim();
+document.getElementById('go').addEventListener('click',()=>{
+ const heute=new Date().toLocaleDateString('de-DE');
+ let zum='zum nächstmöglichen Zeitpunkt';
+ if(document.getElementById('w').value==='date'&&g('d')){zum='zum '+new Date(g('d')).toLocaleDateString('de-DE')+', hilfsweise zum nächstmöglichen Zeitpunkt';}
+ const typ=document.getElementById('t').value;
+ let t='';
+ t+=(g('n')||'[Vorname Nachname]')+'\n'+(g('s')||'[Straße Nr.]')+'\n'+(g('o')||'[PLZ Ort]')+(g('m')?'\n'+g('m'):'')+'\n\n';
+ t+=(g('a')||'[Anbieter]')+(g('aa')?'\n'+g('aa'):'')+'\n\n';
+ t+=(g('o')?g('o').replace(/^\d+\s*/,'')+', ':'')+heute+'\n\n';
+ t+='Kündigung: '+typ+(g('k')?'\nKunden-/Vertragsnummer: '+g('k'):'')+'\n\n';
+ t+='Sehr geehrte Damen und Herren,\n\n';
+ t+='hiermit kündige ich den oben genannten Vertrag fristgerecht '+zum+'.\n\n';
+ t+='Bitte bestätigen Sie mir den Eingang dieser Kündigung sowie das genaue Vertragsende schriftlich'+(g('m')?' an '+g('m'):'')+'.\n';
+ if(document.getElementById('sepa').checked) t+='\nDie Ihnen erteilte Einzugsermächtigung (SEPA-Lastschriftmandat) widerrufe ich zum Vertragsende.\n';
+ if(document.getElementById('wer').checked) t+='\nIch wünsche keine telefonische Kontaktaufnahme zu Rückgewinnungs- oder Werbezwecken.\n';
+ t+='\nMit freundlichen Grüßen\n\n\n'+(g('n')||'[Unterschrift]');
+ const r=document.getElementById('res');r.textContent=t;r.style.display='block';document.getElementById('after').style.display='flex';r.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('cp').addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('res').textContent);document.getElementById('cp').textContent='Kopiert ✓';});
+</script>
+</body>
+</html>
